@@ -578,6 +578,73 @@ export class TDXApiClient {
     );
   }
 
+  // ---------- Phase 5a: ETA City variants + Streaming + InterCity-ByName ----------
+
+  async getEstimatedTimeOfArrivalCity(
+    city: CityCode,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getEstimatedTimeOfArrivalCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getEstimatedTimeOfArrivalInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getEstimatedTimeOfArrivalStreamingCity(
+    city: CityCode,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalStreamingCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getEstimatedTimeOfArrivalStreamingCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalStreamingCityByName', {
+        City: city,
+        RouteName: routeName,
+      }),
+      odataParams(opts)
+    );
+  }
+
+  async getEstimatedTimeOfArrivalStreamingInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
+    return this.getJson<BusN1EstimateTime[]>(
+      this.buildPath('getEstimatedTimeOfArrivalStreamingInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
   // ---------- Health ----------
 
   async health(): Promise<HealthResult> {
