@@ -69,6 +69,7 @@ Some endpoints accept only a subset of the 22-city union. Discovered cases (Phas
 - `/v2/Bus/StationGroup/City/{City}` — accepts ONLY the 14 small cities/counties (Hsinchu, HsinchuCounty, MiaoliCounty, ChanghuaCounty, NantouCounty, YunlinCounty, ChiayiCounty, Chiayi, PingtungCounty, YilanCounty, HualienCounty, TaitungCounty, PenghuCounty, Keelung). **Rejects 6 直轄市** (Taipei / NewTaipei / Taoyuan / Taichung / Tainan / Kaohsiung) with HTTP 400.
 - `/v2/Bus/RouteNetwork/City/{City}` — accepts ONLY `Taoyuan`.
 - `/v2/Bus/DailyStopTimeTable/City/{City}` — accepts ONLY `Taichung`, `Taoyuan`, `Kaohsiung`.
+- `/v2/Bus/DailyTimeTable/City/{City}` — rejects `Taipei` and `NewTaipei`; accepts most other cities (`Taichung`, `Taoyuan`, `Keelung`, `Hsinchu`, `HsinchuCounty`, `MiaoliCounty`, `ChanghuaCounty`, etc.).
 
 These were discovered by Phase 3b/3c real-API smoke (TDX returns 400 with `Message` listing accepted values, e.g. `"City: 'Taipei' is not accepted but Hsinchu, ..."`).
 

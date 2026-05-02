@@ -1,0 +1,18 @@
+[
+  {
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "RouteName": { "Zh_tw": "307", "En": "307" },
+    "SubRouteUID": "TPE_30700",
+    "SubRouteID": "30700",
+    "SubRouteName": { "Zh_tw": "307", "En": "307" },
+    "Direction": 0,
+    "OperatorID": "0001",
+    "Timetables": [],
+    "Frequencys": [
+      { "ServiceDay": { "Monday": 1 }, "StartTime": "06:00", "EndTime": "23:00", "MinHeadwayMins": 5, "MaxHeadwayMins": 15 }
+    ],
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

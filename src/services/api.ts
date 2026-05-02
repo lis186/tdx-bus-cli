@@ -5,6 +5,7 @@ import type { CityCode } from '../data/cities.js';
 import type {
   BusAlert,
   BusDailyStopTimeTable,
+  BusDailyTimeTable,
   BusDisplayStopOfRoute,
   BusFirstLastTripInfo,
   BusN1EstimateTime,
@@ -14,6 +15,8 @@ import type {
   BusRouteFare,
   BusRouteNetwork,
   BusRouteTPASS,
+  BusSchedule,
+  BusShape,
   BusStation,
   BusStationGroup,
   BusStop,
@@ -407,6 +410,110 @@ export class TDXApiClient {
   ): Promise<BusRouteTPASS[]> {
     return this.getJson<BusRouteTPASS[]>(
       this.buildPath('getRouteTPASSInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 4b: DailyTimeTable / Schedule / Shape ----------
+
+  async getDailyTimeTableCity(
+    city: CityCode,
+    opts: ODataOptions = {}
+  ): Promise<BusDailyTimeTable[]> {
+    return this.getJson<BusDailyTimeTable[]>(
+      this.buildPath('getDailyTimeTableCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getDailyTimeTableCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusDailyTimeTable[]> {
+    return this.getJson<BusDailyTimeTable[]>(
+      this.buildPath('getDailyTimeTableCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getDailyTimeTableInterCity(opts: ODataOptions = {}): Promise<BusDailyTimeTable[]> {
+    return this.getJson<BusDailyTimeTable[]>(
+      endpoint('getDailyTimeTableInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getDailyTimeTableInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusDailyTimeTable[]> {
+    return this.getJson<BusDailyTimeTable[]>(
+      this.buildPath('getDailyTimeTableInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getScheduleCity(city: CityCode, opts: ODataOptions = {}): Promise<BusSchedule[]> {
+    return this.getJson<BusSchedule[]>(
+      this.buildPath('getScheduleCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getScheduleCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusSchedule[]> {
+    return this.getJson<BusSchedule[]>(
+      this.buildPath('getScheduleCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getScheduleInterCity(opts: ODataOptions = {}): Promise<BusSchedule[]> {
+    return this.getJson<BusSchedule[]>(endpoint('getScheduleInterCity').path, odataParams(opts));
+  }
+
+  async getScheduleInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusSchedule[]> {
+    return this.getJson<BusSchedule[]>(
+      this.buildPath('getScheduleInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getShapeCity(city: CityCode, opts: ODataOptions = {}): Promise<BusShape[]> {
+    return this.getJson<BusShape[]>(
+      this.buildPath('getShapeCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getShapeCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusShape[]> {
+    return this.getJson<BusShape[]>(
+      this.buildPath('getShapeCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getShapeInterCity(opts: ODataOptions = {}): Promise<BusShape[]> {
+    return this.getJson<BusShape[]>(endpoint('getShapeInterCity').path, odataParams(opts));
+  }
+
+  async getShapeInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusShape[]> {
+    return this.getJson<BusShape[]>(
+      this.buildPath('getShapeInterCityByName', { RouteName: routeName }),
       odataParams(opts)
     );
   }

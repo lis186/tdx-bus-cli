@@ -142,6 +142,57 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 4b: DailyTimeTable / Schedule / Shape ----------
+
+export interface BusDailyTimeTable {
+  BusDate: string;
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  OperatorID: string;
+  OperatorNo?: string | null;
+  OperatorCode?: string | null;
+  SubRouteUID?: string | null;
+  SubRouteID: string;
+  SubRouteName?: NameType | null;
+  Direction: number;
+  Timetables?: unknown[] | null;
+  UpdateTime: string;
+}
+
+export interface BusSchedule {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  SubRouteUID: string;
+  SubRouteID: string;
+  SubRouteName: NameType;
+  Direction: number;
+  OperatorID?: string | null;
+  OperatorCode?: string | null;
+  OperatorNo?: string | null;
+  Timetables?: unknown[] | null;
+  Frequencys?: unknown[] | null;
+  UpdateTime: string;
+  VersionID?: number;
+}
+
+export interface BusShape {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  SubRouteUID: string;
+  SubRouteID?: string | null;
+  SubRouteName?: NameType | null;
+  Direction?: number | null;
+  /** WKT LineString. */
+  Geometry: string;
+  /** Google Maps encoded polyline. */
+  EncodedPolyline: string;
+  UpdateTime: string;
+  VersionID?: number;
+}
+
 // ---------- Phase 4a: Route / RouteFare / RouteTPASS ----------
 
 /**
