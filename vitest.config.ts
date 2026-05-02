@@ -4,6 +4,10 @@ export default defineConfig({
   test: {
     environment: 'node',
     globals: true,
+    // e2e tests spawn the built binary against real TDX API; they need
+    // credentials + network and respect TDX's 5 req/sec rate limit. Run
+    // them via `npm run test:e2e`, not as part of the default suite.
+    exclude: ['**/node_modules/**', '**/dist/**', 'tests/e2e/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

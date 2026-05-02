@@ -89,7 +89,7 @@ just hits TDX's lower-latency cache tier.
 | `estimated-time-of-arrival` | `eta` |
 | `real-time-by-frequency` | `rt-freq` |
 | `real-time-near-stop` | `rt-near` |
-| `s2-s-travel-time` | `s2s` |
+| `s2s-travel-time` | `s2s` |
 
 ```bash
 bus eta intercity 1822 --top 5         # same as `bus estimated-time-of-arrival ...`
@@ -122,7 +122,7 @@ Other categories already have short canonical names (`alert`, `news`,
 | `shape` | 4 | 路線軌跡 |
 | `stop-of-route` | 4 | 路線停靠站 |
 | `first-last-trip-info` | 3 | 頭末班車（InterCity 無 ByName） |
-| `s2s-travel-time` | 2 | 站對站旅行時間（用 `<RouteID>`） |
+| `s2s-travel-time` | 2 | 站對站旅行時間（用 `<RouteID>`，alias `s2s`） |
 | `estimated-time-of-arrival` | 8 | 預估到站；`--stream` 有 4 變體 |
 | `real-time-by-frequency` | 8 | 即時班次（A1）；`--stream` 有 4 變體 |
 | `real-time-near-stop` | 8 | 即時站牌動態（A2）；`--stream` 有 4 變體 |

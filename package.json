@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run --dir tests/e2e --no-coverage",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit"
   },
