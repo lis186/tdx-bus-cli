@@ -1,0 +1,15 @@
+[
+  {
+    "RouteID": "1822",
+    "RouteName": "1822",
+    "OperatorID": "0001",
+    "OperatorNo": "0001",
+    "SubRouteID": "182201",
+    "SubRouteName": "1822",
+    "FarePricingType": 1,
+    "IsFreeBus": 0,
+    "IsForAllSubRoutes": 1,
+    "ODFares": [],
+    "UpdateTime": "2026-05-01T12:00:00+08:00"
+  }
+]

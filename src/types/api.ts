@@ -142,6 +142,47 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 4a: Route / RouteFare / RouteTPASS ----------
+
+/**
+ * Note: Route's nested fare structures (SectionFares / StageFares / ODFares)
+ * are large and vary by FarePricingType. Phase 4a types them as `unknown[]`
+ * to ship the surface; Phase 6 polish will refine the inner shapes once we
+ * have real-API samples per pricing type.
+ */
+export interface BusRouteFare {
+  RouteID: string;
+  RouteName?: string | null;
+  OperatorID: string;
+  OperatorNo?: string | null;
+  SubRouteID?: string | null;
+  SubRouteName?: string | null;
+  FarePricingType: number;
+  IsFreeBus: number;
+  IsForAllSubRoutes: number;
+  SectionFares?: unknown[] | null;
+  StageFares?: unknown[] | null;
+  ODFares?: unknown[] | null;
+  UpdateTime: string;
+}
+
+export interface BusRouteTPASSOperator {
+  OperatorID: string;
+  OperatorName?: NameType;
+  OperatorCode?: string;
+  TicketDescriptions?: unknown[];
+}
+
+export interface BusRouteTPASS {
+  RouteID: string;
+  RouteName: NameType;
+  SubRouteID: string;
+  SubRouteName: NameType;
+  Operators: BusRouteTPASSOperator[];
+  UpdateTime?: string;
+  VersionID?: number;
+}
+
 // ---------- Phase 3c: RouteNetwork / DailyStopTimeTable / DisplayStopOfRoute / FirstLastTripInfo ----------
 
 export interface BusRouteNetworkSegment {

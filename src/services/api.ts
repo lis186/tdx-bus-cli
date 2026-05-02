@@ -11,7 +11,9 @@ import type {
   BusNews,
   BusOperator,
   BusRoute,
+  BusRouteFare,
   BusRouteNetwork,
+  BusRouteTPASS,
   BusStation,
   BusStationGroup,
   BusStop,
@@ -308,6 +310,103 @@ export class TDXApiClient {
   async getFirstLastTripInfoInterCity(opts: ODataOptions = {}): Promise<BusFirstLastTripInfo[]> {
     return this.getJson<BusFirstLastTripInfo[]>(
       endpoint('getFirstLastTripInfoInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 4a: Route (City variants) / RouteFare / RouteTPASS ----------
+
+  async getRouteCity(city: CityCode, opts: ODataOptions = {}): Promise<BusRoute[]> {
+    return this.getJson<BusRoute[]>(
+      this.buildPath('getRouteCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusRoute[]> {
+    return this.getJson<BusRoute[]>(
+      this.buildPath('getRouteCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteInterCityByName(routeName: string, opts: ODataOptions = {}): Promise<BusRoute[]> {
+    return this.getJson<BusRoute[]>(
+      this.buildPath('getRouteInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteFareCity(city: CityCode, opts: ODataOptions = {}): Promise<BusRouteFare[]> {
+    return this.getJson<BusRouteFare[]>(
+      this.buildPath('getRouteFareCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteFareCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusRouteFare[]> {
+    return this.getJson<BusRouteFare[]>(
+      this.buildPath('getRouteFareCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteFareInterCity(opts: ODataOptions = {}): Promise<BusRouteFare[]> {
+    return this.getJson<BusRouteFare[]>(
+      endpoint('getRouteFareInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRouteFareInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusRouteFare[]> {
+    return this.getJson<BusRouteFare[]>(
+      this.buildPath('getRouteFareInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteTPASSCity(city: CityCode, opts: ODataOptions = {}): Promise<BusRouteTPASS[]> {
+    return this.getJson<BusRouteTPASS[]>(
+      this.buildPath('getRouteTPASSCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteTPASSCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusRouteTPASS[]> {
+    return this.getJson<BusRouteTPASS[]>(
+      this.buildPath('getRouteTPASSCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRouteTPASSInterCity(opts: ODataOptions = {}): Promise<BusRouteTPASS[]> {
+    return this.getJson<BusRouteTPASS[]>(
+      endpoint('getRouteTPASSInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRouteTPASSInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusRouteTPASS[]> {
+    return this.getJson<BusRouteTPASS[]>(
+      this.buildPath('getRouteTPASSInterCityByName', { RouteName: routeName }),
       odataParams(opts)
     );
   }
