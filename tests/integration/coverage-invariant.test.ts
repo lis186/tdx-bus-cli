@@ -58,6 +58,21 @@ describe('endpoint coverage invariant (registry × swagger × prototype)', () =>
     }
   });
 
+  it('every prototype method matching a registry endpoint name is registered in IMPLEMENTED_METHODS (drift guard)', () => {
+    const proto = TDXApiClient.prototype as unknown as Record<string, unknown>;
+    const protoMethodNames = Object.getOwnPropertyNames(TDXApiClient.prototype).filter(
+      (n) => n !== 'constructor' && typeof proto[n] === 'function'
+    );
+    const registryMethodNames = new Set(ENDPOINTS.map((e) => e.method));
+    const protoEndpointMethods = protoMethodNames.filter((n) => registryMethodNames.has(n));
+    for (const m of protoEndpointMethods) {
+      expect(
+        IMPLEMENTED_METHODS.has(m as never),
+        `prototype method "${m}" matches a registry endpoint but is missing from IMPLEMENTED_METHODS — drift detected`
+      ).toBe(true);
+    }
+  });
+
   it('IMPLEMENTED_ENDPOINTS is the derived projection of IMPLEMENTED_METHODS', () => {
     const expected = ENDPOINTS.filter((e) => IMPLEMENTED_METHODS.has(e.method)).map((e) => e.path);
     expect([...IMPLEMENTED_ENDPOINTS].sort()).toEqual([...expected].sort());

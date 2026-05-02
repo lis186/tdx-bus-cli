@@ -130,12 +130,78 @@ export function endpoint(method: MethodName): EndpointDef {
  *   getEstimatedTimeOfArrivalInterCity, getEstimatedTimeOfArrivalStreamingInterCity
  */
 export const IMPLEMENTED_METHODS = new Set<MethodName>([
+  // Phase 1 (1)
   'getOperatorInterCity',
+  // Phase 2 (+5)
   'getVehicle',
   'getStationInterCity',
   'getRouteInterCity',
   'getEstimatedTimeOfArrivalInterCity',
   'getEstimatedTimeOfArrivalStreamingInterCity',
+  // Phase 3a (+7)
+  'getAlertCity',
+  'getAlertInterCity',
+  'getNewsCity',
+  'getNewsInterCity',
+  'getDataVersionCity',
+  'getDataVersionInterCity',
+  'getOperatorCity',
+  // Phase 3b (+6)
+  'getStationCity',
+  'getStationGroupCity',
+  'getStationGroupInterCity',
+  'getStopCity',
+  'getStopInterCity',
+  'getVehicleCity',
+  // Phase 3c (+9)
+  'getRouteNetworkCity',
+  'getRouteNetworkCityByName',
+  'getDailyStopTimeTableCity',
+  'getDailyStopTimeTableCityByName',
+  'getDisplayStopOfRouteCity',
+  'getDisplayStopOfRouteCityByName',
+  'getFirstLastTripInfoCity',
+  'getFirstLastTripInfoCityByName',
+  'getFirstLastTripInfoInterCity',
+  // Phase 4a (+11)
+  'getRouteCity',
+  'getRouteCityByName',
+  'getRouteInterCityByName',
+  'getRouteFareCity',
+  'getRouteFareCityByName',
+  'getRouteFareInterCity',
+  'getRouteFareInterCityByName',
+  'getRouteTPASSCity',
+  'getRouteTPASSCityByName',
+  'getRouteTPASSInterCity',
+  'getRouteTPASSInterCityByName',
+  // Phase 4b (+12)
+  'getDailyTimeTableCity',
+  'getDailyTimeTableCityByName',
+  'getDailyTimeTableInterCity',
+  'getDailyTimeTableInterCityByName',
+  'getScheduleCity',
+  'getScheduleCityByName',
+  'getScheduleInterCity',
+  'getScheduleInterCityByName',
+  'getShapeCity',
+  'getShapeCityByName',
+  'getShapeInterCity',
+  'getShapeInterCityByName',
+  // Phase 4c (+6)
+  'getStopOfRouteCity',
+  'getStopOfRouteCityByName',
+  'getStopOfRouteInterCity',
+  'getStopOfRouteInterCityByName',
+  'getS2STravelTimeCityById',
+  'getS2STravelTimeInterCityById',
+  // Phase 5a (+6)
+  'getEstimatedTimeOfArrivalCity',
+  'getEstimatedTimeOfArrivalCityByName',
+  'getEstimatedTimeOfArrivalInterCityByName',
+  'getEstimatedTimeOfArrivalStreamingCity',
+  'getEstimatedTimeOfArrivalStreamingCityByName',
+  'getEstimatedTimeOfArrivalStreamingInterCityByName',
 ]);
 
 /** Derived: paths of currently-implemented endpoints. */
