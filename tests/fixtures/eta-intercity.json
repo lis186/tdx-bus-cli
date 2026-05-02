@@ -1,0 +1,26 @@
+[
+  {
+    "PlateNumb": "KKA-9995",
+    "StopUID": "THB151897",
+    "StopID": "151897",
+    "StopName": { "Zh_tw": "花蓮文創園區(中正)", "En": "Hualien Cultural & Creative Industries Park (Zhongzheng)" },
+    "RouteUID": "THB1122",
+    "RouteID": "1122",
+    "RouteName": { "Zh_tw": "1122", "En": "1122" },
+    "SubRouteUID": "THB112202",
+    "SubRouteID": "112202",
+    "SubRouteName": { "Zh_tw": "1122", "En": "1122" },
+    "Direction": 1,
+    "EstimateTime": 3085,
+    "StopCountDown": 31,
+    "CurrentStop": "290667",
+    "DestinationStop": "307559",
+    "StopSequence": 71,
+    "StopStatus": 0,
+    "MessageType": 2,
+    "IsLastBus": false,
+    "DataTime": "2026-05-02T12:04:05+08:00",
+    "SrcTransTime": "2026-05-02T12:04:13+08:00",
+    "UpdateTime": "2026-05-02T12:04:18+08:00"
+  }
+]

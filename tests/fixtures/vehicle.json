@@ -1,0 +1,19 @@
+[
+  {
+    "PlateNumb": "KKA-9995",
+    "OperatorID": "0001",
+    "OperatorCode": "KuoKuang",
+    "OperatorNo": "0001",
+    "VehicleClass": 1,
+    "VehicleType": 1,
+    "CardReaderLayout": 1,
+    "IsElectric": 0,
+    "IsHybrid": 0,
+    "IsLowFloor": 1,
+    "HasLiftOrRamp": 1,
+    "HasWifi": 1,
+    "InBoxID": "TXG-001",
+    "PurchaseTime": "2020-01-15T00:00:00",
+    "UpdateTime": "2026-05-01T12:00:00+08:00"
+  }
+]

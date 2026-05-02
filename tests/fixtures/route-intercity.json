@@ -1,0 +1,37 @@
+[
+  {
+    "RouteUID": "THB1822",
+    "RouteID": "1822",
+    "HasSubRoutes": true,
+    "Operators": [
+      {
+        "OperatorID": "0001",
+        "OperatorName": { "Zh_tw": "國光客運", "En": "Kuo-Kuang eBus" },
+        "OperatorCode": "KuoKuang",
+        "OperatorNo": "0001"
+      }
+    ],
+    "AuthorityID": "AUTH001",
+    "ProviderID": "PROV001",
+    "SubRoutes": [
+      {
+        "SubRouteUID": "THB182201",
+        "SubRouteID": "182201",
+        "OperatorIDs": ["0001"],
+        "SubRouteName": { "Zh_tw": "1822", "En": "1822" },
+        "Headsign": "臺北→宜蘭",
+        "HeadsignEn": "Taipei to Yilan",
+        "Direction": 0,
+        "FirstBusTime": "06:00",
+        "LastBusTime": "23:00"
+      }
+    ],
+    "BusRouteType": 1,
+    "RouteName": { "Zh_tw": "1822", "En": "1822" },
+    "DepartureStopNameZh": "臺北轉運站",
+    "DestinationStopNameZh": "宜蘭轉運站",
+    "City": "InterCity",
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "StationUID": "THB000001",
+    "StationID": "000001",
+    "StationName": { "Zh_tw": "臺北轉運站", "En": "Taipei Bus Station" },
+    "StationPosition": {
+      "PositionLon": 121.516,
+      "PositionLat": 25.0496
+    },
+    "StationAddress": "臺北市大同區市民大道一段209號",
+    "StationGroupID": "G000001",
+    "Stops": [
+      {
+        "StopUID": "THB100001",
+        "StopID": "100001",
+        "StopName": { "Zh_tw": "臺北轉運站(月台1)", "En": "Taipei Bus Station (Platform 1)" },
+        "RouteUID": "THB1822",
+        "RouteID": "1822",
+        "RouteName": { "Zh_tw": "1822", "En": "1822" }
+      }
+    ],
+    "LocationCityCode": "TPE",
+    "Bearing": "N",
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]
