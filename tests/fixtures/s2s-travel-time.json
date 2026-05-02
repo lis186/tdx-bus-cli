@@ -1,0 +1,14 @@
+[
+  {
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "SubRouteUID": "TPE_30700",
+    "SubRouteID": "30700",
+    "Direction": 0,
+    "TravelTimes": [
+      { "StopUID": "TPE100001", "RunTime": 0, "StopTime": 30 },
+      { "StopUID": "TPE100002", "RunTime": 90, "StopTime": 25 }
+    ],
+    "UpdateTime": "2026-05-01T12:00:00+08:00"
+  }
+]

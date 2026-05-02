@@ -142,6 +142,58 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 4c: StopOfRoute / S2STravelTime ----------
+
+export interface BusStopOfRouteOperator {
+  OperatorID: string;
+  OperatorName?: NameType;
+  OperatorCode?: string;
+}
+
+export interface BusStopOfRouteStop {
+  StopUID: string;
+  StopID: string;
+  StopName: NameType;
+  StopBoarding?: number | null;
+  StopSequence: number;
+  StopPosition: PointType;
+  StationID?: string | null;
+  StationGroupID?: string;
+  LocationCityCode?: string | null;
+}
+
+export interface BusStopOfRoute {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  Operators?: BusStopOfRouteOperator[] | null;
+  SubRouteUID: string;
+  SubRouteID: string;
+  SubRouteName: NameType;
+  Direction?: number | null;
+  City?: string | null;
+  CityCode?: string | null;
+  Stops: BusStopOfRouteStop[];
+  UpdateTime: string;
+  VersionID?: number;
+}
+
+export interface BusS2STravelTimeRow {
+  StopUID: string;
+  RunTime: number;
+  StopTime: number;
+}
+
+export interface BusS2STravelTime {
+  RouteUID: string;
+  RouteID: string;
+  SubRouteUID: string;
+  SubRouteID: string;
+  Direction: number;
+  TravelTimes?: BusS2STravelTimeRow[];
+  UpdateTime: string;
+}
+
 // ---------- Phase 4b: DailyTimeTable / Schedule / Shape ----------
 
 export interface BusDailyTimeTable {

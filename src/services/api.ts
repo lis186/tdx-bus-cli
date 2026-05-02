@@ -15,11 +15,13 @@ import type {
   BusRouteFare,
   BusRouteNetwork,
   BusRouteTPASS,
+  BusS2STravelTime,
   BusSchedule,
   BusShape,
   BusStation,
   BusStationGroup,
   BusStop,
+  BusStopOfRoute,
   BusVehicleInfo,
   BusVersion,
 } from '../types/api.js';
@@ -514,6 +516,64 @@ export class TDXApiClient {
   ): Promise<BusShape[]> {
     return this.getJson<BusShape[]>(
       this.buildPath('getShapeInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 4c: StopOfRoute / S2STravelTime ----------
+
+  async getStopOfRouteCity(city: CityCode, opts: ODataOptions = {}): Promise<BusStopOfRoute[]> {
+    return this.getJson<BusStopOfRoute[]>(
+      this.buildPath('getStopOfRouteCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getStopOfRouteCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusStopOfRoute[]> {
+    return this.getJson<BusStopOfRoute[]>(
+      this.buildPath('getStopOfRouteCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getStopOfRouteInterCity(opts: ODataOptions = {}): Promise<BusStopOfRoute[]> {
+    return this.getJson<BusStopOfRoute[]>(
+      endpoint('getStopOfRouteInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getStopOfRouteInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusStopOfRoute[]> {
+    return this.getJson<BusStopOfRoute[]>(
+      this.buildPath('getStopOfRouteInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getS2STravelTimeCityById(
+    city: CityCode,
+    routeId: string,
+    opts: ODataOptions = {}
+  ): Promise<BusS2STravelTime[]> {
+    return this.getJson<BusS2STravelTime[]>(
+      this.buildPath('getS2STravelTimeCityById', { City: city, RouteID: routeId }),
+      odataParams(opts)
+    );
+  }
+
+  async getS2STravelTimeInterCityById(
+    routeId: string,
+    opts: ODataOptions = {}
+  ): Promise<BusS2STravelTime[]> {
+    return this.getJson<BusS2STravelTime[]>(
+      this.buildPath('getS2STravelTimeInterCityById', { RouteID: routeId }),
       odataParams(opts)
     );
   }
