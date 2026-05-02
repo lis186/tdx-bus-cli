@@ -1,5 +1,6 @@
-import { $fetch } from 'ofetch';
+import { $fetch, FetchError } from 'ofetch';
 import { TokenStore } from './token-store.js';
+import { endpoint, IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS } from './endpoints.js';
 import type {
   BusN1EstimateTime,
   BusOperator,
@@ -19,29 +20,20 @@ export interface HealthResult {
   message: string;
 }
 
-/**
- * Endpoints currently implemented in this client.
- *
- * Phase 1: 1 (Operator/InterCity for health probe).
- * Phase 2: 6 (+Vehicle, Station/InterCity, Route/InterCity, ETA/InterCity,
- *           ETA/Streaming/InterCity).
- * Phase 3-5: expand to all 79.
- *
- * tests/integration/coverage-invariant.test.ts validates this list against the
- * TDX Bus V3 Swagger (tests/fixtures/swagger-paths.json) and prints progress.
- */
-export const IMPLEMENTED_ENDPOINTS: readonly string[] = [
-  '/v2/Bus/Operator/InterCity',
-  '/v2/Bus/Vehicle',
-  '/v2/Bus/Station/InterCity',
-  '/v2/Bus/Route/InterCity',
-  '/v2/Bus/EstimatedTimeOfArrival/InterCity',
-  '/v2/Bus/EstimatedTimeOfArrival/Streaming/InterCity',
-];
+/** Re-exported for the coverage-invariant test and external observers. */
+export { IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS };
 
 const TDX_BASE_URL = 'https://tdx.transportdata.tw/api/basic';
 const TDX_AUTH_URL =
   'https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token';
+
+export interface ODataOptions {
+  filter?: string;
+  top?: number;
+  skip?: number;
+  orderby?: string;
+  select?: string;
+}
 
 export class TDXApiClient {
   private readonly tokenStore: TokenStore;
@@ -69,38 +61,56 @@ export class TDXApiClient {
     return this.tokenStore.get();
   }
 
-  // ---------- Endpoint methods ----------
+  // ---------- Generic GET helper ----------
 
-  private async getJson<T>(path: string, query: Record<string, string | number> = {}): Promise<T> {
+  /**
+   * GET a JSON endpoint with OData params and OAuth bearer.
+   *
+   * On 401 (token rejected mid-flight, e.g. server-side revocation or stale
+   * cache), invalidate token and retry once. Pre-mortem mitigation against
+   * stale-token edge cases not caught by 60s pre-expiry refresh.
+   */
+  private async getJson<T>(
+    path: string,
+    query: Record<string, string | number> = {},
+    retried = false
+  ): Promise<T> {
     const token = await this.tokenStore.get();
     const params = new URLSearchParams({ $format: 'JSON', ...stringifyValues(query) });
-    return $fetch<T>(`${TDX_BASE_URL}${path}?${params.toString()}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/json',
-      },
-    });
+    try {
+      return await $fetch<T>(`${TDX_BASE_URL}${path}?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      });
+    } catch (e) {
+      if (!retried && isUnauthorized(e)) {
+        this.tokenStore.invalidate();
+        return this.getJson<T>(path, query, true);
+      }
+      throw e;
+    }
   }
 
+  // ---------- Endpoint methods (paths sourced from registry, no duplication) ----------
+
   async getOperatorInterCity(opts: ODataOptions = {}): Promise<BusOperator[]> {
-    return this.getJson<BusOperator[]>('/v2/Bus/Operator/InterCity', odataParams(opts));
+    return this.getJson<BusOperator[]>(endpoint('getOperatorInterCity').path, odataParams(opts));
   }
 
   async getVehicle(opts: ODataOptions = {}): Promise<BusVehicleInfo[]> {
-    return this.getJson<BusVehicleInfo[]>('/v2/Bus/Vehicle', odataParams(opts));
+    return this.getJson<BusVehicleInfo[]>(endpoint('getVehicle').path, odataParams(opts));
   }
 
   async getStationInterCity(opts: ODataOptions = {}): Promise<BusStation[]> {
-    return this.getJson<BusStation[]>('/v2/Bus/Station/InterCity', odataParams(opts));
+    return this.getJson<BusStation[]>(endpoint('getStationInterCity').path, odataParams(opts));
   }
 
   async getRouteInterCity(opts: ODataOptions = {}): Promise<BusRoute[]> {
-    return this.getJson<BusRoute[]>('/v2/Bus/Route/InterCity', odataParams(opts));
+    return this.getJson<BusRoute[]>(endpoint('getRouteInterCity').path, odataParams(opts));
   }
 
-  async getEtaInterCity(opts: ODataOptions = {}): Promise<BusN1EstimateTime[]> {
+  async getEstimatedTimeOfArrivalInterCity(opts: ODataOptions = {}): Promise<BusN1EstimateTime[]> {
     return this.getJson<BusN1EstimateTime[]>(
-      '/v2/Bus/EstimatedTimeOfArrival/InterCity',
+      endpoint('getEstimatedTimeOfArrivalInterCity').path,
       odataParams(opts)
     );
   }
@@ -108,11 +118,13 @@ export class TDXApiClient {
   /**
    * Streaming endpoint. Despite the URL segment, response is a regular JSON
    * array with finite Content-Length (verified 2026-05-02 via curl recon, see
-   * README "Streaming reconnaissance"). No special transport handling needed.
+   * README "Streaming reconnaissance"). Same shape as batch ETA.
    */
-  async getEtaStreamingInterCity(opts: ODataOptions = {}): Promise<BusN1EstimateTime[]> {
+  async getEstimatedTimeOfArrivalStreamingInterCity(
+    opts: ODataOptions = {}
+  ): Promise<BusN1EstimateTime[]> {
     return this.getJson<BusN1EstimateTime[]>(
-      '/v2/Bus/EstimatedTimeOfArrival/Streaming/InterCity',
+      endpoint('getEstimatedTimeOfArrivalStreamingInterCity').path,
       odataParams(opts)
     );
   }
@@ -133,15 +145,7 @@ export class TDXApiClient {
   }
 }
 
-// ---------- OData query support ----------
-
-export interface ODataOptions {
-  filter?: string;
-  top?: number;
-  skip?: number;
-  orderby?: string;
-  select?: string;
-}
+// ---------- Helpers ----------
 
 function odataParams(opts: ODataOptions): Record<string, string | number> {
   const out: Record<string, string | number> = {};
@@ -157,4 +161,8 @@ function stringifyValues(o: Record<string, string | number>): Record<string, str
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(o)) out[k] = String(v);
   return out;
+}
+
+function isUnauthorized(e: unknown): boolean {
+  return e instanceof FetchError && e.response?.status === 401;
 }

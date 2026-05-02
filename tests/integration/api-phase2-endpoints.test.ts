@@ -69,15 +69,15 @@ describe('Phase 2 endpoints', () => {
     expect(r[0]?.SubRoutes[0]?.Direction).toBe(0);
   });
 
-  it('getEtaInterCity returns BusN1EstimateTime[] with nullable EstimateTime', async () => {
-    const r = await client.getEtaInterCity();
+  it('getEstimatedTimeOfArrivalInterCity returns BusN1EstimateTime[] with nullable EstimateTime', async () => {
+    const r = await client.getEstimatedTimeOfArrivalInterCity();
     expect(r[0]?.PlateNumb).toBe('KKA-9995');
     expect(r[0]?.EstimateTime).toBe(3085);
   });
 
-  it('getEtaStreamingInterCity returns same shape as batch (proves streaming claim)', async () => {
-    const batch = await client.getEtaInterCity();
-    const stream = await client.getEtaStreamingInterCity();
+  it('getEstimatedTimeOfArrivalStreamingInterCity returns same shape as batch (proves streaming claim)', async () => {
+    const batch = await client.getEstimatedTimeOfArrivalInterCity();
+    const stream = await client.getEstimatedTimeOfArrivalStreamingInterCity();
     expect(stream).toEqual(batch);
   });
 
@@ -104,6 +104,54 @@ describe('Phase 2 endpoints', () => {
     expect(u.searchParams.get('$skip')).toBe('5');
     expect(u.searchParams.get('$orderby')).toBe('UpdateTime desc');
     expect(u.searchParams.get('$select')).toBe('OperatorID,OperatorName');
+  });
+
+  it('on 401, invalidates token and retries once with fresh token', async () => {
+    let tokenCalls = 0;
+    let getCalls = 0;
+    server.use(
+      http.post(TOKEN_URL, () => {
+        tokenCalls++;
+        return HttpResponse.json({
+          access_token: `tok-${tokenCalls}`,
+          expires_in: 3600,
+          token_type: 'Bearer',
+        });
+      }),
+      http.get(`${BASE}/v2/Bus/Vehicle`, ({ request }) => {
+        getCalls++;
+        const auth = request.headers.get('Authorization');
+        // First call sees stale token — return 401. Second call (after invalidate)
+        // gets a fresh token and succeeds.
+        if (auth?.endsWith('tok-1')) {
+          return new HttpResponse(null, { status: 401 });
+        }
+        return HttpResponse.json(vehicleFixture);
+      })
+    );
+
+    const fresh = new TDXApiClient('id', 'secret');
+    const r = await fresh.getVehicle();
+    expect(Array.isArray(r)).toBe(true);
+    expect(r[0]?.PlateNumb).toBe('KKA-9995');
+    expect(getCalls).toBe(2);
+    expect(tokenCalls).toBe(2);
+  });
+
+  it('does not retry indefinitely on persistent 401 (one retry max)', async () => {
+    let getCalls = 0;
+    server.use(
+      http.post(TOKEN_URL, () =>
+        HttpResponse.json({ access_token: 't', expires_in: 3600, token_type: 'Bearer' })
+      ),
+      http.get(`${BASE}/v2/Bus/Vehicle`, () => {
+        getCalls++;
+        return new HttpResponse(null, { status: 401 });
+      })
+    );
+    const fresh = new TDXApiClient('id', 'secret');
+    await expect(fresh.getVehicle()).rejects.toThrow();
+    expect(getCalls).toBe(2); // original + one retry, no third
   });
 
   it('omits OData params not provided', async () => {
