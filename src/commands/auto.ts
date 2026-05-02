@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { ENDPOINTS, type EndpointDef } from '../services/endpoints.js';
+import { CATEGORY_ALIASES, ENDPOINTS, type EndpointDef, type MethodName } from '../services/endpoints.js';
 import { TDXApiClient, type ODataOptions } from '../services/api.js';
 import { ConfigService } from '../services/config.js';
 import { resolveCity } from '../lib/city-resolver.js';
@@ -26,6 +26,8 @@ export function buildAutoCommands(): Command[] {
 function buildCategoryCommand(category: string, entries: EndpointDef[]): Command {
   const cmd = new Command(toKebab(category));
   cmd.description(`${category} endpoints`);
+  const alias = CATEGORY_ALIASES[category];
+  if (alias) cmd.alias(alias);
 
   const cityEntries = entries.filter((e) => e.hasCity);
   const intercityEntries = entries.filter((e) => !e.hasCity && e.scope === 'InterCityBus');
@@ -95,9 +97,10 @@ async function runDispatch(
   opts: CommandOpts
 ): Promise<void> {
   try {
-    const entry = pickEntry(candidates, input);
+    const { entry, rejections } = pickEntry(candidates, input);
     if (!entry) {
-      console.error(`error: no matching endpoint for these arguments`);
+      console.error('error: no matching endpoint for these arguments');
+      for (const r of rejections) console.error(`  - ${r}`);
       process.exit(2);
     }
 
@@ -105,14 +108,7 @@ async function runDispatch(
     const client = new TDXApiClient(config.getClientId(), config.getClientSecret());
 
     const args = buildMethodArgs(entry, input, toODataOptions(opts));
-    const fn = (client as unknown as Record<string, (...a: unknown[]) => Promise<unknown>>)[
-      entry.method
-    ];
-    if (typeof fn !== 'function') {
-      console.error(`error: method ${entry.method} not implemented on TDXApiClient`);
-      process.exit(2);
-    }
-    const result = await fn.apply(client, args);
+    const result = await client.invoke(entry.method as MethodName, args);
     const format = opts.format ?? 'json';
     process.stdout.write(formatOutput(result, format) + '\n');
   } catch (e) {
@@ -122,14 +118,38 @@ async function runDispatch(
   }
 }
 
-function pickEntry(candidates: EndpointDef[], input: DispatchInput): EndpointDef | undefined {
+export interface PickEntryResult {
+  entry?: EndpointDef;
+  rejections: string[];
+}
+
+/**
+ * Find the registry entry matching the user's input among `candidates`,
+ * returning rejections for each candidate that didn't fit. Exported so unit
+ * tests can verify the rejection-logging contract without going through the
+ * full CLI dispatch path.
+ */
+export function pickEntry(candidates: EndpointDef[], input: DispatchInput): PickEntryResult {
   const wantsRoute = input.route !== undefined;
   const wantsStream = input.stream === true;
-  return candidates.find((e) => {
-    if (wantsStream !== e.streaming) return false;
+  const rejections: string[] = [];
+  for (const e of candidates) {
+    if (wantsStream !== e.streaming) {
+      rejections.push(
+        `${e.method}: streaming=${e.streaming}, request ${wantsStream ? 'wants' : 'omits'} streaming`
+      );
+      continue;
+    }
     const eHasRoute = e.hasRouteName || e.hasRouteId;
-    return wantsRoute === eHasRoute;
-  });
+    if (wantsRoute !== eHasRoute) {
+      rejections.push(
+        `${e.method}: needs ${eHasRoute ? '<route>' : 'no route'}, request ${wantsRoute ? 'has' : 'omits'} route`
+      );
+      continue;
+    }
+    return { entry: e, rejections };
+  }
+  return { rejections };
 }
 
 function buildMethodArgs(

@@ -81,6 +81,24 @@ within Levenshtein distance ≤ 2.
 categories. The response payload is identical (verified end-to-end); the URL
 just hits TDX's lower-latency cache tier.
 
+**Aliases**: four high-frequency long category names also accept short forms
+(canonical still works; `--help` shows both):
+
+| Canonical | Alias |
+|---|---|
+| `estimated-time-of-arrival` | `eta` |
+| `real-time-by-frequency` | `rt-freq` |
+| `real-time-near-stop` | `rt-near` |
+| `s2-s-travel-time` | `s2s` |
+
+```bash
+bus eta intercity 1822 --top 5         # same as `bus estimated-time-of-arrival ...`
+bus rt-freq city Taipei 307 --stream   # same as `bus real-time-by-frequency ...`
+```
+
+Other categories already have short canonical names (`alert`, `news`,
+`route`, `stop`, etc.) and don't need aliases.
+
 ### All 23 categories
 
 | `bus <command>` | Endpoints | Notes |

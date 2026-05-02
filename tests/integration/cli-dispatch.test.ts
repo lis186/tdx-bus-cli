@@ -176,6 +176,32 @@ describe('CLI auto-dispatch — happy path', () => {
   });
 });
 
+describe('CLI auto-dispatch — category aliases (Phase 6c)', () => {
+  it('bus eta intercity (alias) hits the same endpoint as bus estimated-time-of-arrival intercity', async () => {
+    let canonicalCalls = 0;
+    server.use(
+      http.get(`${BASE}/v2/Bus/EstimatedTimeOfArrival/InterCity`, () => {
+        canonicalCalls++;
+        return HttpResponse.json([]);
+      })
+    );
+    await runCli(['node', 'bus', 'eta', 'intercity']);
+    expect(canonicalCalls).toBe(1);
+  });
+
+  it('bus rt-freq intercity (alias) dispatches RealTimeByFrequency', async () => {
+    let calls = 0;
+    server.use(
+      http.get(`${BASE}/v2/Bus/RealTimeByFrequency/InterCity`, () => {
+        calls++;
+        return HttpResponse.json([]);
+      })
+    );
+    await runCli(['node', 'bus', 'rt-freq', 'intercity']);
+    expect(calls).toBe(1);
+  });
+});
+
 describe('CLI auto-dispatch — error paths', () => {
   it('bus alert city Tokyo (unknown city) errors out non-zero', async () => {
     const r = await runCli(['node', 'bus', 'alert', 'city', 'Tokyo']);

@@ -110,6 +110,23 @@ export const ENDPOINTS = [
 
 export type MethodName = (typeof ENDPOINTS)[number]['method'];
 
+/**
+ * Category-level CLI aliases for commands that have unwieldy auto-derived
+ * kebab names. The canonical command name (e.g. `estimated-time-of-arrival`)
+ * still tracks the swagger category 1:1 — necessary for the registry × swagger
+ * invariant — but power users can type the alias instead.
+ *
+ * Decision (Phase 6c, 2026-05-03): only the four high-frequency families get
+ * aliases. Short canonical names (`alert`, `news`, `route`, `stop`, etc.)
+ * don't need them. See README "Command structure" for rationale.
+ */
+export const CATEGORY_ALIASES: Readonly<Record<string, string>> = {
+  EstimatedTimeOfArrival: 'eta',
+  RealTimeByFrequency: 'rt-freq',
+  RealTimeNearStop: 'rt-near',
+  S2STravelTime: 's2s',
+};
+
 const ENDPOINT_BY_METHOD: Record<string, EndpointDef> = Object.fromEntries(
   ENDPOINTS.map((e) => [e.method, e])
 );

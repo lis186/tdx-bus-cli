@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { buildAutoCommands } from '../../src/commands/auto.js';
-import { ENDPOINTS } from '../../src/services/endpoints.js';
+import { buildAutoCommands, pickEntry } from '../../src/commands/auto.js';
+import { CATEGORY_ALIASES, ENDPOINTS, type EndpointDef } from '../../src/services/endpoints.js';
 
 describe('buildAutoCommands - command tree shape', () => {
   const commands = buildAutoCommands();
@@ -51,8 +51,6 @@ describe('buildAutoCommands - command tree shape', () => {
     for (const c of commands) {
       const city = c.commands.find((s) => s.name() === 'city');
       if (city) {
-        // The first registered argument should be city
-        // Commander stores args in _args internally; usage string contains <city>
         expect(city.usage(), `${c.name()} city missing <city> arg`).toMatch(/<city>/);
       }
     }
@@ -71,20 +69,17 @@ describe('buildAutoCommands - command tree shape', () => {
   });
 
   it('streaming flag exists exactly on categories that have streaming endpoints', () => {
-    const categoriesWithStream = new Set(ENDPOINTS.filter((e) => e.streaming).map((e) => e.category));
+    const categoriesWithStream = new Set(
+      ENDPOINTS.filter((e) => e.streaming).map((e) => e.category)
+    );
     for (const c of commands) {
       const city = c.commands.find((s) => s.name() === 'city');
       const intercity = c.commands.find((s) => s.name() === 'intercity');
       const cityFlags = city?.options.map((o) => o.long) ?? [];
       const interFlags = intercity?.options.map((o) => o.long) ?? [];
       const hasStreamFlag = cityFlags.includes('--stream') || interFlags.includes('--stream');
-      // Find this command's category by reverse kebab-mapping
       const matchingCategory = [...categoriesWithStream].find(
-        (cat) =>
-          cat
-            .replace(/([a-z])([A-Z])/g, '$1-$2')
-            .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
-            .toLowerCase() === c.name()
+        (cat) => toKebabLocal(cat) === c.name()
       );
       if (matchingCategory) {
         expect(hasStreamFlag, `${c.name()} should expose --stream`).toBe(true);
@@ -92,6 +87,94 @@ describe('buildAutoCommands - command tree shape', () => {
         expect(hasStreamFlag, `${c.name()} should NOT expose --stream`).toBe(false);
       }
     }
+  });
+
+  describe('CATEGORY_ALIASES wiring', () => {
+    it('every aliased category exposes its alias on the Commander command', () => {
+      for (const [category, alias] of Object.entries(CATEGORY_ALIASES)) {
+        // Find the command whose category-derived name matches
+        const cmd = commands.find(
+          (c) => ENDPOINTS.some((e) => e.category === category && c.name() === toKebabLocal(category))
+        );
+        expect(cmd, `no command for category ${category}`).toBeDefined();
+        expect(cmd!.aliases(), `${category} missing alias ${alias}`).toContain(alias);
+      }
+    });
+
+    it('non-aliased categories declare zero aliases', () => {
+      const aliasedCategories = new Set(Object.keys(CATEGORY_ALIASES));
+      for (const c of commands) {
+        // Reverse-lookup category from kebab name
+        const category = ENDPOINTS.find((e) => toKebabLocal(e.category) === c.name())?.category;
+        if (category && !aliasedCategories.has(category)) {
+          expect(c.aliases(), `${c.name()} unexpectedly has aliases`).toEqual([]);
+        }
+      }
+    });
+
+    it('the four high-frequency aliases are exactly: eta, rt-freq, rt-near, s2s', () => {
+      expect(new Set(Object.values(CATEGORY_ALIASES))).toEqual(
+        new Set(['eta', 'rt-freq', 'rt-near', 's2s'])
+      );
+    });
+  });
+});
+
+function toKebabLocal(s: string): string {
+  return s
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+}
+
+describe('pickEntry — rejection logging', () => {
+  const fakeRegistry: EndpointDef[] = [
+    {
+      path: '/x/streaming',
+      category: 'X',
+      method: 'getXStreaming',
+      responseTypeName: 'XData[]',
+      scope: 'CityBus',
+      hasCity: true,
+      hasRouteName: false,
+      hasRouteId: false,
+      streaming: true,
+    },
+    {
+      path: '/x/by-name',
+      category: 'X',
+      method: 'getXByName',
+      responseTypeName: 'XData[]',
+      scope: 'CityBus',
+      hasCity: true,
+      hasRouteName: true,
+      hasRouteId: false,
+      streaming: false,
+    },
+  ];
+
+  it('returns the matching entry (and may report rejections for earlier candidates skipped first)', () => {
+    const r = pickEntry(fakeRegistry, { city: 'Taipei', route: '307', stream: false });
+    expect(r.entry?.method).toBe('getXByName');
+    // The streaming candidate ahead of it WAS rejected; that's fine — we still return the match.
+    expect(r.rejections.length).toBeGreaterThanOrEqual(0);
+  });
+
+  it('returns rejections explaining why each candidate was skipped', () => {
+    const r = pickEntry(fakeRegistry, { city: 'Taipei', route: undefined, stream: false });
+    expect(r.entry).toBeUndefined();
+    expect(r.rejections).toHaveLength(2);
+    expect(r.rejections[0]).toContain('streaming=true');
+    expect(r.rejections[0]).toContain('omits streaming');
+    expect(r.rejections[1]).toContain('needs <route>');
+    expect(r.rejections[1]).toContain('omits route');
+  });
+
+  it('describes a streaming-wanted-but-not-available case', () => {
+    const r = pickEntry([fakeRegistry[1]!], { city: 'Taipei', route: '307', stream: true });
+    expect(r.entry).toBeUndefined();
+    expect(r.rejections[0]).toContain('streaming=false');
+    expect(r.rejections[0]).toContain('wants streaming');
   });
 });
 

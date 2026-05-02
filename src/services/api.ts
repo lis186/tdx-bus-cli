@@ -1,6 +1,7 @@
 import { $fetch, FetchError } from 'ofetch';
 import { TokenStore } from './token-store.js';
 import { endpoint, IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS, type MethodName } from './endpoints.js';
+export type { MethodName } from './endpoints.js';
 import type { CityCode } from '../data/cities.js';
 import type {
   BusA1Data,
@@ -799,6 +800,26 @@ export class TDXApiClient {
       this.buildPath('getRealTimeNearStopStreamingInterCityByName', { RouteName: routeName }),
       odataParams(opts)
     );
+  }
+
+  // ---------- Dynamic dispatch (used by CLI auto-dispatcher) ----------
+
+  /**
+   * Invoke an endpoint method by its registry name. Type-narrowed against
+   * MethodName so typos fail at compile time; runtime guard catches the
+   * registry/prototype drift scenario (already covered by the
+   * coverage-invariant test, but defense-in-depth is cheap here).
+   *
+   * Replaces the previous stringly-typed `(client as unknown as Record<...>)`
+   * cast in src/commands/auto.ts. Per Phase 6c expert review (TJ +
+   * Mitchell + Sindre all flagged the cast as the one smell).
+   */
+  async invoke<T = unknown>(method: MethodName, args: unknown[]): Promise<T> {
+    const fn = (this as unknown as Record<MethodName, unknown>)[method];
+    if (typeof fn !== 'function') {
+      throw new Error(`method ${method} not implemented on TDXApiClient`);
+    }
+    return (fn as (...a: unknown[]) => Promise<T>).apply(this, args);
   }
 
   // ---------- Health ----------
