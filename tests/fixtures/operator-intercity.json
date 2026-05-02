@@ -1,0 +1,9 @@
+[
+  {
+    "OperatorID": "0001",
+    "OperatorName": { "Zh_tw": "國光客運", "En": "Kuo-Kuang eBus" },
+    "OperatorCode": "KuoKuang",
+    "OperatorNo": "0001",
+    "UpdateTime": "2026-05-01T12:00:00+08:00"
+  }
+]
