@@ -142,6 +142,60 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 3a: Alert / News / DataVersion / Operator (City) ----------
+
+export interface BusAlertScope {
+  Operators?: Array<{ OperatorID: string; OperatorName: NameType }> | null;
+  Stops?: Array<{ StopUID: string; StopID: string; StopName: NameType }> | null;
+  Stations?: Array<{ StationUID: string; StationID: string; StationName: NameType }> | null;
+  Routes?: Array<{ RouteUID: string; RouteID: string; RouteName: NameType }> | null;
+  SubRoutes?: Array<{ SubRouteUID: string; SubRouteID: string; SubRouteName: NameType }> | null;
+  Trips?: Array<{ RouteUID: string; SubRouteUID: string; Direction: number }> | null;
+}
+
+export interface BusAlert {
+  AlertID: string;
+  Title: string;
+  Description: string;
+  Department: string;
+  Status?: number | null;
+  Cause?: number | null;
+  Effect?: number | null;
+  Scope: BusAlertScope;
+  AlertURL?: string | null;
+  PublishTime?: string | null;
+  StartTime: string;
+  EndTime: string;
+  SrcUpdateTime: string;
+  UpdateTime: string;
+}
+
+export interface BusNews {
+  NewsID: string;
+  Language: string;
+  Department?: string | null;
+  Title: string;
+  NewsCategory?: number | null;
+  Description: string;
+  ContactName?: string | null;
+  ContactPhone?: string | null;
+  NewsURL?: string | null;
+  AttachmentURL?: string | null;
+  PublishTime: string;
+  StartTime: string;
+  EndTime: string;
+  SrcUpdateTime?: string | null;
+  UpdateTime: string;
+}
+
+export interface BusVersion {
+  VersionID: number;
+  UpdateTime: string;
+  UpdateCheckTime: string;
+}
+
+// ---------- ETA (batch + streaming use same schema) ----------
+
 export interface BusN1EstimateTime {
   PlateNumb?: string | null;
   StopUID?: string | null;

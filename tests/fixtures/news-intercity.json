@@ -1,0 +1,19 @@
+[
+  {
+    "NewsID": "N20260501",
+    "Language": "Zh_tw",
+    "Department": "公路客運監理組",
+    "Title": "公路客運 5/15 起調整票價",
+    "NewsCategory": 1,
+    "Description": "因應油料成本上漲，部分路線調整票價。",
+    "ContactName": "客服中心",
+    "ContactPhone": "0800-000-000",
+    "NewsURL": "https://example.com/news/N20260501",
+    "AttachmentURL": null,
+    "PublishTime": "2026-05-01T09:00:00+08:00",
+    "StartTime": "2026-05-01T00:00:00+08:00",
+    "EndTime": "2026-12-31T23:59:59+08:00",
+    "SrcUpdateTime": "2026-05-01T09:00:00+08:00",
+    "UpdateTime": "2026-05-01T09:00:00+08:00"
+  }
+]

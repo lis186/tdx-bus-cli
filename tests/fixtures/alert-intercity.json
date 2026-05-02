@@ -1,0 +1,22 @@
+[
+  {
+    "AlertID": "A20260501",
+    "Title": "5/3 起 1822 路線改道",
+    "Description": "因施工，1822 路線改道行駛中山高速公路。",
+    "Department": "公路客運監理組",
+    "Status": 1,
+    "Cause": 9,
+    "Effect": 4,
+    "Scope": {
+      "Routes": [
+        { "RouteUID": "THB1822", "RouteID": "1822", "RouteName": { "Zh_tw": "1822", "En": "1822" } }
+      ]
+    },
+    "AlertURL": "https://example.com/alert/A20260501",
+    "PublishTime": "2026-05-01T09:00:00+08:00",
+    "StartTime": "2026-05-03T00:00:00+08:00",
+    "EndTime": "2026-05-31T23:59:59+08:00",
+    "SrcUpdateTime": "2026-05-01T09:00:00+08:00",
+    "UpdateTime": "2026-05-01T09:00:00+08:00"
+  }
+]

@@ -1,12 +1,16 @@
 import { $fetch, FetchError } from 'ofetch';
 import { TokenStore } from './token-store.js';
-import { endpoint, IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS } from './endpoints.js';
+import { endpoint, IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS, type MethodName } from './endpoints.js';
+import type { CityCode } from '../data/cities.js';
 import type {
+  BusAlert,
   BusN1EstimateTime,
+  BusNews,
   BusOperator,
   BusRoute,
   BusStation,
   BusVehicleInfo,
+  BusVersion,
 } from '../types/api.js';
 
 export interface TokenResponse {
@@ -90,6 +94,15 @@ export class TDXApiClient {
     }
   }
 
+  /** Substitute {placeholder} segments in a registry path. */
+  private buildPath(method: MethodName, params: Record<string, string> = {}): string {
+    let path = endpoint(method).path;
+    for (const [k, v] of Object.entries(params)) {
+      path = path.replace(`{${k}}`, encodeURIComponent(v));
+    }
+    return path;
+  }
+
   // ---------- Endpoint methods (paths sourced from registry, no duplication) ----------
 
   async getOperatorInterCity(opts: ODataOptions = {}): Promise<BusOperator[]> {
@@ -125,6 +138,42 @@ export class TDXApiClient {
   ): Promise<BusN1EstimateTime[]> {
     return this.getJson<BusN1EstimateTime[]>(
       endpoint('getEstimatedTimeOfArrivalStreamingInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 3a: Alert / News / DataVersion / Operator (City) ----------
+
+  async getAlertCity(city: CityCode, opts: ODataOptions = {}): Promise<BusAlert[]> {
+    return this.getJson<BusAlert[]>(this.buildPath('getAlertCity', { City: city }), odataParams(opts));
+  }
+
+  async getAlertInterCity(opts: ODataOptions = {}): Promise<BusAlert[]> {
+    return this.getJson<BusAlert[]>(endpoint('getAlertInterCity').path, odataParams(opts));
+  }
+
+  async getNewsCity(city: CityCode, opts: ODataOptions = {}): Promise<BusNews[]> {
+    return this.getJson<BusNews[]>(this.buildPath('getNewsCity', { City: city }), odataParams(opts));
+  }
+
+  async getNewsInterCity(opts: ODataOptions = {}): Promise<BusNews[]> {
+    return this.getJson<BusNews[]>(endpoint('getNewsInterCity').path, odataParams(opts));
+  }
+
+  async getDataVersionCity(city: CityCode, opts: ODataOptions = {}): Promise<BusVersion> {
+    return this.getJson<BusVersion>(
+      this.buildPath('getDataVersionCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getDataVersionInterCity(opts: ODataOptions = {}): Promise<BusVersion> {
+    return this.getJson<BusVersion>(endpoint('getDataVersionInterCity').path, odataParams(opts));
+  }
+
+  async getOperatorCity(city: CityCode, opts: ODataOptions = {}): Promise<BusOperator[]> {
+    return this.getJson<BusOperator[]>(
+      this.buildPath('getOperatorCity', { City: city }),
       odataParams(opts)
     );
   }
