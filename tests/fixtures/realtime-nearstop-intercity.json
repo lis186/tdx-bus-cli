@@ -1,0 +1,28 @@
+[
+  {
+    "PlateNumb": "KKA-9995",
+    "OperatorID": "0001",
+    "OperatorNo": "0001",
+    "RouteUID": "THB1822",
+    "RouteID": "1822",
+    "RouteName": { "Zh_tw": "1822", "En": "1822" },
+    "SubRouteUID": "THB182201",
+    "SubRouteID": "182201",
+    "SubRouteName": { "Zh_tw": "1822", "En": "1822" },
+    "Direction": 0,
+    "StopUID": "THB100123",
+    "StopID": "100123",
+    "StopName": { "Zh_tw": "南港轉運站", "En": "Nangang Bus Station" },
+    "StopSequence": 12,
+    "MessageType": 1,
+    "DutyStatus": 0,
+    "BusStatus": 0,
+    "A2EventType": 1,
+    "GPSTime": "2026-05-02T12:00:30+08:00",
+    "TripStartTimeType": 0,
+    "TripStartTime": "2026-05-02T11:30:00+08:00",
+    "TransTime": "2026-05-02T12:00:32+08:00",
+    "SrcUpdateTime": "2026-05-02T12:00:35+08:00",
+    "UpdateTime": "2026-05-02T12:00:35+08:00"
+  }
+]

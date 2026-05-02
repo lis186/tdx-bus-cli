@@ -1,0 +1,24 @@
+[
+  {
+    "PlateNumb": "KKA-9995",
+    "OperatorID": "0001",
+    "OperatorNo": "0001",
+    "RouteUID": "THB1822",
+    "RouteID": "1822",
+    "RouteName": { "Zh_tw": "1822", "En": "1822" },
+    "SubRouteUID": "THB182201",
+    "SubRouteID": "182201",
+    "SubRouteName": { "Zh_tw": "1822", "En": "1822" },
+    "Direction": 0,
+    "BusPosition": { "PositionLon": 121.512, "PositionLat": 25.045 },
+    "Speed": 42.5,
+    "Azimuth": 87,
+    "DutyStatus": 0,
+    "BusStatus": 0,
+    "MessageType": 1,
+    "GPSTime": "2026-05-02T12:00:30+08:00",
+    "TransTime": "2026-05-02T12:00:32+08:00",
+    "SrcUpdateTime": "2026-05-02T12:00:35+08:00",
+    "UpdateTime": "2026-05-02T12:00:35+08:00"
+  }
+]

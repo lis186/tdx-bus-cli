@@ -140,6 +140,71 @@ export interface BusSubRoute {
   SubRouteType?: number;
 }
 
+// ---------- Phase 5b: Real-time vehicle data (frequency + near-stop) ----------
+
+/**
+ * RealTimeByFrequency — A1 data: frequency-based real-time vehicle position.
+ * Used by both /v2/Bus/RealTimeByFrequency/* and the Streaming variants
+ * (which return identical JSON; Streaming is just TDX's internal cache hint).
+ */
+export interface BusA1Data {
+  PlateNumb: string;
+  OperatorID?: string | null;
+  OperatorNo?: string | null;
+  RouteUID?: string | null;
+  RouteID?: string | null;
+  RouteName?: NameType | null;
+  SubRouteUID?: string | null;
+  SubRouteID?: string | null;
+  SubRouteName?: NameType | null;
+  Direction?: number | null;
+  BusPosition?: PointType | null;
+  Speed?: number | null;
+  Azimuth?: number | null;
+  DutyStatus?: number | null;
+  BusStatus?: number | null;
+  MessageType?: number | null;
+  GPSTime: string;
+  TransTime?: string | null;
+  SrcRecTime?: string | null;
+  SrcTransTime?: string | null;
+  SrcUpdateTime?: string | null;
+  UpdateTime: string;
+}
+
+/**
+ * RealTimeNearStop — A2 data: vehicle proximity to a specific stop.
+ * Used by both /v2/Bus/RealTimeNearStop/* and the Streaming variants.
+ */
+export interface BusA2Data {
+  PlateNumb: string;
+  OperatorID?: string | null;
+  OperatorNo?: string | null;
+  RouteUID?: string | null;
+  RouteID?: string | null;
+  RouteName?: NameType | null;
+  SubRouteUID?: string | null;
+  SubRouteID?: string | null;
+  SubRouteName?: NameType | null;
+  Direction: number;
+  StopUID?: string | null;
+  StopID?: string | null;
+  StopName?: NameType | null;
+  StopSequence: number;
+  MessageType?: number | null;
+  DutyStatus?: number | null;
+  BusStatus?: number | null;
+  A2EventType?: number | null;
+  GPSTime: string;
+  TripStartTimeType: number;
+  TripStartTime?: string | null;
+  TransTime?: string | null;
+  SrcRecTime?: string | null;
+  SrcTransTime?: string | null;
+  SrcUpdateTime?: string | null;
+  UpdateTime: string;
+}
+
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
 // ---------- Phase 4c: StopOfRoute / S2STravelTime ----------

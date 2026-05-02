@@ -88,7 +88,7 @@ describe('endpoint coverage invariant (registry × swagger × prototype)', () =>
     expect(total).toBe(79);
   });
 
-  it.skip('[Phase 6 final gate] all 79 endpoints implemented', () => {
+  it('[final gate] all 79 endpoints implemented', () => {
     expect(IMPLEMENTED_METHODS.size).toBe(79);
     for (const e of ENDPOINTS) {
       expect(IMPLEMENTED_METHODS.has(e.method), `missing method: ${e.method}`).toBe(true);

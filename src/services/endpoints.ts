@@ -202,6 +202,23 @@ export const IMPLEMENTED_METHODS = new Set<MethodName>([
   'getEstimatedTimeOfArrivalStreamingCity',
   'getEstimatedTimeOfArrivalStreamingCityByName',
   'getEstimatedTimeOfArrivalStreamingInterCityByName',
+  // Phase 5b (+16) — full 79/79
+  'getRealTimeByFrequencyCity',
+  'getRealTimeByFrequencyCityByName',
+  'getRealTimeByFrequencyInterCity',
+  'getRealTimeByFrequencyInterCityByName',
+  'getRealTimeByFrequencyStreamingCity',
+  'getRealTimeByFrequencyStreamingCityByName',
+  'getRealTimeByFrequencyStreamingInterCity',
+  'getRealTimeByFrequencyStreamingInterCityByName',
+  'getRealTimeNearStopCity',
+  'getRealTimeNearStopCityByName',
+  'getRealTimeNearStopInterCity',
+  'getRealTimeNearStopInterCityByName',
+  'getRealTimeNearStopStreamingCity',
+  'getRealTimeNearStopStreamingCityByName',
+  'getRealTimeNearStopStreamingInterCity',
+  'getRealTimeNearStopStreamingInterCityByName',
 ]);
 
 /** Derived: paths of currently-implemented endpoints. */

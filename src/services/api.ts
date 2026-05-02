@@ -3,6 +3,8 @@ import { TokenStore } from './token-store.js';
 import { endpoint, IMPLEMENTED_ENDPOINTS, IMPLEMENTED_METHODS, type MethodName } from './endpoints.js';
 import type { CityCode } from '../data/cities.js';
 import type {
+  BusA1Data,
+  BusA2Data,
   BusAlert,
   BusDailyStopTimeTable,
   BusDailyTimeTable,
@@ -641,6 +643,160 @@ export class TDXApiClient {
   ): Promise<BusN1EstimateTime[]> {
     return this.getJson<BusN1EstimateTime[]>(
       this.buildPath('getEstimatedTimeOfArrivalStreamingInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 5b: RealTimeByFrequency + RealTimeNearStop (16 endpoints, full 79/79) ----------
+
+  async getRealTimeByFrequencyCity(city: CityCode, opts: ODataOptions = {}): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyInterCity(opts: ODataOptions = {}): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      endpoint('getRealTimeByFrequencyInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyStreamingCity(
+    city: CityCode,
+    opts: ODataOptions = {}
+  ): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyStreamingCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyStreamingCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyStreamingCityByName', {
+        City: city,
+        RouteName: routeName,
+      }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyStreamingInterCity(opts: ODataOptions = {}): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      endpoint('getRealTimeByFrequencyStreamingInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeByFrequencyStreamingInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA1Data[]> {
+    return this.getJson<BusA1Data[]>(
+      this.buildPath('getRealTimeByFrequencyStreamingInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopCity(city: CityCode, opts: ODataOptions = {}): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopCityByName', { City: city, RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopInterCity(opts: ODataOptions = {}): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      endpoint('getRealTimeNearStopInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopInterCityByName', { RouteName: routeName }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopStreamingCity(
+    city: CityCode,
+    opts: ODataOptions = {}
+  ): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopStreamingCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopStreamingCityByName(
+    city: CityCode,
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopStreamingCityByName', {
+        City: city,
+        RouteName: routeName,
+      }),
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopStreamingInterCity(opts: ODataOptions = {}): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      endpoint('getRealTimeNearStopStreamingInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getRealTimeNearStopStreamingInterCityByName(
+    routeName: string,
+    opts: ODataOptions = {}
+  ): Promise<BusA2Data[]> {
+    return this.getJson<BusA2Data[]>(
+      this.buildPath('getRealTimeNearStopStreamingInterCityByName', { RouteName: routeName }),
       odataParams(opts)
     );
   }
