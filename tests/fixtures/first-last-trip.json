@@ -1,0 +1,33 @@
+[
+  {
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "RouteName": { "Zh_tw": "307", "En": "307" },
+    "OperatorID": "0001",
+    "OperatorNo": "0001",
+    "SubRouteUID": "TPE_30700",
+    "SubRouteID": "30700",
+    "SubRouteName": { "Zh_tw": "307", "En": "307" },
+    "Direction": 0,
+    "FirstLastTrips": [
+      {
+        "ServiceDay": {
+          "Sunday": 0, "Monday": 1, "Tuesday": 1, "Wednesday": 1,
+          "Thursday": 1, "Friday": 1, "Saturday": 0, "NationalHolidays": 0
+        },
+        "FirstTripDepTime": "05:30",
+        "LastTripDepTime": "23:30"
+      },
+      {
+        "ServiceDay": {
+          "Sunday": 1, "Monday": 0, "Tuesday": 0, "Wednesday": 0,
+          "Thursday": 0, "Friday": 0, "Saturday": 1, "NationalHolidays": 1
+        },
+        "FirstTripDepTime": "06:00",
+        "LastTripDepTime": "23:00"
+      }
+    ],
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

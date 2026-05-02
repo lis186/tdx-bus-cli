@@ -1,0 +1,24 @@
+[
+  {
+    "BusDate": "2026-05-02",
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "RouteName": { "Zh_tw": "307", "En": "307" },
+    "OperatorID": "0001",
+    "SubRouteUID": "TPE_30700",
+    "SubRouteID": "30700",
+    "DestinationStopID": "S099",
+    "Stops": [
+      {
+        "StopUID": "TPE100001",
+        "StopID": "100001",
+        "StopName": { "Zh_tw": "臺北車站", "En": "Taipei Station" },
+        "TimeTables": [
+          { "ArrivalTime": "06:00", "DepartureTime": "06:00", "TripID": "T001" },
+          { "ArrivalTime": "06:15", "DepartureTime": "06:15", "TripID": "T002" }
+        ]
+      }
+    ],
+    "UpdateTime": "2026-05-02T03:00:00+08:00"
+  }
+]

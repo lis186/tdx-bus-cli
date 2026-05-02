@@ -142,6 +142,107 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 3c: RouteNetwork / DailyStopTimeTable / DisplayStopOfRoute / FirstLastTripInfo ----------
+
+export interface BusRouteNetworkSegment {
+  Sequence: number;
+  FromStationID: string;
+  ToStationID: string;
+  Distance: number;
+}
+
+export interface BusRouteNetwork {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  Segments: BusRouteNetworkSegment[];
+  UpdateTime: string;
+  VersionID?: number;
+}
+
+export interface BusDailyStopTimeTableTimeTable {
+  ArrivalTime?: string;
+  DepartureTime?: string;
+  TripID?: string;
+}
+
+export interface BusDailyStopTimeTableStop {
+  StopUID: string;
+  StopID: string;
+  StopName: NameType;
+  TimeTables?: BusDailyStopTimeTableTimeTable[] | null;
+}
+
+export interface BusDailyStopTimeTable {
+  BusDate: string;
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  OperatorID: string;
+  OperatorCode?: string | null;
+  SubRouteUID: string;
+  SubRouteID: string;
+  SubRouteName?: NameType | null;
+  DestinationStopID: string;
+  DestinationStopName?: NameType | null;
+  Stops: BusDailyStopTimeTableStop[];
+  UpdateTime: string;
+}
+
+export interface BusDisplayStopOfRouteStop {
+  StopUID: string;
+  StopID: string;
+  StopName: NameType;
+  StopBoarding?: number | null;
+  StopSequence: number;
+  StopPosition: PointType;
+  StationID?: string | null;
+  StationGroupID: string;
+  LocationCityCode?: string | null;
+}
+
+export interface BusDisplayStopOfRoute {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  Direction: number;
+  Stops: BusDisplayStopOfRouteStop[];
+  UpdateTime: string;
+  VersionID?: number;
+}
+
+export interface BusFirstLastTripInfoServiceDay {
+  Sunday: number;
+  Monday: number;
+  Tuesday: number;
+  Wednesday: number;
+  Thursday: number;
+  Friday: number;
+  Saturday: number;
+  NationalHolidays?: number;
+}
+
+export interface BusFirstLastTrip {
+  ServiceDay: BusFirstLastTripInfoServiceDay;
+  FirstTripDepTime: string;
+  LastTripDepTime: string;
+}
+
+export interface BusFirstLastTripInfo {
+  RouteUID: string;
+  RouteID: string;
+  RouteName: NameType;
+  OperatorID: string;
+  OperatorNo?: string | null;
+  SubRouteUID: string;
+  SubRouteID: string;
+  SubRouteName: NameType;
+  Direction: number;
+  FirstLastTrips: BusFirstLastTrip[];
+  UpdateTime: string;
+  VersionID?: number;
+}
+
 // ---------- Phase 3b: StationGroup / Stop / Vehicle-City / Station-City ----------
 
 export interface BusStationGroup {

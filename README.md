@@ -67,6 +67,10 @@ via: kong/2.8.3
 Some endpoints accept only a subset of the 22-city union. Discovered cases (Phase 3b smoke, 2026-05-02):
 
 - `/v2/Bus/StationGroup/City/{City}` — accepts ONLY the 14 small cities/counties (Hsinchu, HsinchuCounty, MiaoliCounty, ChanghuaCounty, NantouCounty, YunlinCounty, ChiayiCounty, Chiayi, PingtungCounty, YilanCounty, HualienCounty, TaitungCounty, PenghuCounty, Keelung). **Rejects 6 直轄市** (Taipei / NewTaipei / Taoyuan / Taichung / Tainan / Kaohsiung) with HTTP 400.
+- `/v2/Bus/RouteNetwork/City/{City}` — accepts ONLY `Taoyuan`.
+- `/v2/Bus/DailyStopTimeTable/City/{City}` — accepts ONLY `Taichung`, `Taoyuan`, `Kaohsiung`.
+
+These were discovered by Phase 3b/3c real-API smoke (TDX returns 400 with `Message` listing accepted values, e.g. `"City: 'Taipei' is not accepted but Hsinchu, ..."`).
 
 Phase 6 will add a per-endpoint city validator that catches these client-side instead of round-tripping. Until then, calling these methods with an unsupported city returns a TDX 400 with a helpful message listing accepted values.
 

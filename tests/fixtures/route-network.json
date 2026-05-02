@@ -1,0 +1,13 @@
+[
+  {
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "RouteName": { "Zh_tw": "307", "En": "307" },
+    "Segments": [
+      { "Sequence": 1, "FromStationID": "S001", "ToStationID": "S002", "Distance": 0.42 },
+      { "Sequence": 2, "FromStationID": "S002", "ToStationID": "S003", "Distance": 0.61 }
+    ],
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

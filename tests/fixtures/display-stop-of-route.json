@@ -1,0 +1,23 @@
+[
+  {
+    "RouteUID": "TPE_307",
+    "RouteID": "307",
+    "RouteName": { "Zh_tw": "307", "En": "307" },
+    "Direction": 0,
+    "Stops": [
+      {
+        "StopUID": "TPE100001",
+        "StopID": "100001",
+        "StopName": { "Zh_tw": "臺北車站", "En": "Taipei Station" },
+        "StopBoarding": 0,
+        "StopSequence": 1,
+        "StopPosition": { "PositionLon": 121.5170, "PositionLat": 25.0478 },
+        "StationID": "100001",
+        "StationGroupID": "G000001",
+        "LocationCityCode": "TPE"
+      }
+    ],
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]
