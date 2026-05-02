@@ -1,0 +1,10 @@
+[
+  {
+    "StationGroupUID": "TPE_G000001",
+    "StationGroupID": "G000001",
+    "StationGroupName": { "Zh_tw": "臺北車站", "En": "Taipei Main Station" },
+    "StationGroupPosition": { "PositionLon": 121.5170, "PositionLat": 25.0478 },
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

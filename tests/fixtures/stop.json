@@ -1,0 +1,19 @@
+[
+  {
+    "StopUID": "TPE100001",
+    "StopID": "100001",
+    "AuthorityID": "AUTH001",
+    "StopName": { "Zh_tw": "臺北車站(忠孝)", "En": "Taipei Station (Zhongxiao)" },
+    "StopPosition": { "PositionLon": 121.5170, "PositionLat": 25.0478 },
+    "StopAddress": "臺北市中正區忠孝西路一段",
+    "Bearing": "E",
+    "StationID": "100001",
+    "StationGroupID": "G000001",
+    "StopDescription": null,
+    "City": "Taipei",
+    "CityCode": "TPE",
+    "LocationCityCode": "TPE",
+    "UpdateTime": "2026-05-01T12:00:00+08:00",
+    "VersionID": 100
+  }
+]

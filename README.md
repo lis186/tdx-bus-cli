@@ -61,6 +61,15 @@ via: kong/2.8.3
 4. **Rate limit 5 requests/second**：Phase 4-5 在 bulk fetch 多 endpoint 時要 throttle，否則會撞 429。`x-ratelimit-*` headers 可監聽。
 5. `--stream` flag 在 CLI 仍保留作為 endpoint 切換器（決定打 `/Streaming/` 還是 batch path），但 client-side 行為兩者相同。
 
+## Known limitations
+
+### Per-endpoint City enum subsets
+Some endpoints accept only a subset of the 22-city union. Discovered cases (Phase 3b smoke, 2026-05-02):
+
+- `/v2/Bus/StationGroup/City/{City}` — accepts ONLY the 14 small cities/counties (Hsinchu, HsinchuCounty, MiaoliCounty, ChanghuaCounty, NantouCounty, YunlinCounty, ChiayiCounty, Chiayi, PingtungCounty, YilanCounty, HualienCounty, TaitungCounty, PenghuCounty, Keelung). **Rejects 6 直轄市** (Taipei / NewTaipei / Taoyuan / Taichung / Tainan / Kaohsiung) with HTTP 400.
+
+Phase 6 will add a per-endpoint city validator that catches these client-side instead of round-tripping. Until then, calling these methods with an unsupported city returns a TDX 400 with a helpful message listing accepted values.
+
 ## License
 
 MIT

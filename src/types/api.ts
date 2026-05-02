@@ -142,6 +142,35 @@ export interface BusSubRoute {
 
 // ---------- EstimatedTimeOfArrival (batch + streaming use same schema) ----------
 
+// ---------- Phase 3b: StationGroup / Stop / Vehicle-City / Station-City ----------
+
+export interface BusStationGroup {
+  StationGroupUID: string;
+  StationGroupID: string;
+  StationGroupName: NameType;
+  StationGroupPosition: PointType;
+  UpdateTime: string;
+  VersionID?: number;
+}
+
+export interface BusStop {
+  StopUID: string;
+  StopID: string;
+  AuthorityID: string;
+  StopName: NameType;
+  StopPosition: PointType;
+  StopAddress?: string | null;
+  Bearing?: string | null;
+  StationID?: string | null;
+  StationGroupID: string;
+  StopDescription?: string | null;
+  City?: string | null;
+  CityCode?: string | null;
+  LocationCityCode?: string | null;
+  UpdateTime: string;
+  VersionID?: number;
+}
+
 // ---------- Phase 3a: Alert / News / DataVersion / Operator (City) ----------
 
 export interface BusAlertScope {

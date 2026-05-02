@@ -9,6 +9,8 @@ import type {
   BusOperator,
   BusRoute,
   BusStation,
+  BusStationGroup,
+  BusStop,
   BusVehicleInfo,
   BusVersion,
 } from '../types/api.js';
@@ -174,6 +176,44 @@ export class TDXApiClient {
   async getOperatorCity(city: CityCode, opts: ODataOptions = {}): Promise<BusOperator[]> {
     return this.getJson<BusOperator[]>(
       this.buildPath('getOperatorCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  // ---------- Phase 3b: Station-City / StationGroup / Stop / Vehicle-City ----------
+
+  async getStationCity(city: CityCode, opts: ODataOptions = {}): Promise<BusStation[]> {
+    return this.getJson<BusStation[]>(
+      this.buildPath('getStationCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getStationGroupCity(city: CityCode, opts: ODataOptions = {}): Promise<BusStationGroup[]> {
+    return this.getJson<BusStationGroup[]>(
+      this.buildPath('getStationGroupCity', { City: city }),
+      odataParams(opts)
+    );
+  }
+
+  async getStationGroupInterCity(opts: ODataOptions = {}): Promise<BusStationGroup[]> {
+    return this.getJson<BusStationGroup[]>(
+      endpoint('getStationGroupInterCity').path,
+      odataParams(opts)
+    );
+  }
+
+  async getStopCity(city: CityCode, opts: ODataOptions = {}): Promise<BusStop[]> {
+    return this.getJson<BusStop[]>(this.buildPath('getStopCity', { City: city }), odataParams(opts));
+  }
+
+  async getStopInterCity(opts: ODataOptions = {}): Promise<BusStop[]> {
+    return this.getJson<BusStop[]>(endpoint('getStopInterCity').path, odataParams(opts));
+  }
+
+  async getVehicleCity(city: CityCode, opts: ODataOptions = {}): Promise<BusVehicleInfo[]> {
+    return this.getJson<BusVehicleInfo[]>(
+      this.buildPath('getVehicleCity', { City: city }),
       odataParams(opts)
     );
   }
