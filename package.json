@@ -18,16 +18,14 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "vitest run --dir tests/e2e --no-coverage",
-    "lint": "eslint src tests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "cli-table3": "^0.6.5",
     "commander": "^12.1.0",
-    "conf": "^13.0.1",
     "dotenv": "^16.4.7",
-    "ofetch": "^1.4.1",
-    "prom-client": "^15.1.3"
+    "ofetch": "^1.4.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -51,6 +49,14 @@
     "api",
     "ai-agent"
   ],
-  "author": "",
-  "license": "MIT"
+  "author": "Justin Lee <lis186@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lis186/tdx-bus-cli.git"
+  },
+  "homepage": "https://github.com/lis186/tdx-bus-cli#readme",
+  "bugs": {
+    "url": "https://github.com/lis186/tdx-bus-cli/issues"
+  }
 }
