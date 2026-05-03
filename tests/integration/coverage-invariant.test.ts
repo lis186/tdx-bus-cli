@@ -5,7 +5,15 @@ import {
   IMPLEMENTED_METHODS,
   IMPLEMENTED_ENDPOINTS,
 } from '../../src/services/endpoints.js';
+import { buildAutoCommands, pickEntry } from '../../src/commands/auto.js';
 import swaggerPaths from '../fixtures/swagger-paths.json' with { type: 'json' };
+
+function toKebab(s: string): string {
+  return s
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+}
 
 /**
  * Pre-mortem S4 mitigation: enforce that the registry, swagger spec, and
@@ -93,5 +101,87 @@ describe('endpoint coverage invariant (registry × swagger × prototype)', () =>
     for (const e of ENDPOINTS) {
       expect(IMPLEMENTED_METHODS.has(e.method), `missing method: ${e.method}`).toBe(true);
     }
+  });
+});
+
+/**
+ * Fourth invariant: every registry endpoint is reachable from a concrete CLI
+ * invocation. Catches the case where someone refactors auto.ts (e.g. changes
+ * pickEntry's filter logic, forgets the `Both` scope branch, or breaks the
+ * city/intercity grouping) and silently orphans endpoints.
+ *
+ * For each ENDPOINTS entry, derive the (category, scope, route, stream)
+ * arguments a user would supply and verify pickEntry returns that exact
+ * entry from the matching candidate set. Also verify the kebab-cased
+ * category command actually exists in buildAutoCommands().
+ */
+describe('CLI reachability invariant — every endpoint dispatchable from auto.ts', () => {
+  const commands = buildAutoCommands();
+
+  it('every category in the registry has a matching CLI command', () => {
+    const distinctCategories = new Set(ENDPOINTS.map((e) => e.category));
+    for (const cat of distinctCategories) {
+      const cmd = commands.find((c) => c.name() === toKebab(cat));
+      expect(cmd, `no CLI command named "${toKebab(cat)}" for category ${cat}`).toBeDefined();
+    }
+  });
+
+  it('every endpoint dispatches to itself when given canonical CLI inputs', () => {
+    const orphans: Array<{ method: string; reason: string }> = [];
+    for (const e of ENDPOINTS) {
+      let candidates;
+      if (e.hasCity) {
+        candidates = ENDPOINTS.filter((x) => x.category === e.category && x.hasCity);
+      } else if (e.scope === 'InterCityBus') {
+        candidates = ENDPOINTS.filter(
+          (x) => x.category === e.category && !x.hasCity && x.scope === 'InterCityBus'
+        );
+      } else if (e.scope === 'Both') {
+        candidates = ENDPOINTS.filter((x) => x.category === e.category && x.scope === 'Both');
+      } else {
+        orphans.push({ method: e.method, reason: `no matching subcommand for scope=${e.scope}` });
+        continue;
+      }
+
+      const input = {
+        city: e.hasCity ? 'Taipei' : undefined,
+        route: e.hasRouteName || e.hasRouteId ? '307' : undefined,
+        stream: e.streaming || undefined,
+      };
+      const result = pickEntry(candidates, input);
+      if (result.entry?.method !== e.method) {
+        orphans.push({
+          method: e.method,
+          reason: `pickEntry returned ${result.entry?.method ?? 'NONE'}; rejections: ${result.rejections.join('; ')}`,
+        });
+      }
+    }
+    expect(orphans, `${orphans.length} unreachable endpoints:\n${orphans.map((o) => `  ${o.method}: ${o.reason}`).join('\n')}`).toEqual([]);
+  });
+
+  it('reachability count matches IMPLEMENTED_METHODS count (79/79)', () => {
+    let reachable = 0;
+    for (const e of ENDPOINTS) {
+      let candidates;
+      if (e.hasCity) {
+        candidates = ENDPOINTS.filter((x) => x.category === e.category && x.hasCity);
+      } else if (e.scope === 'InterCityBus') {
+        candidates = ENDPOINTS.filter(
+          (x) => x.category === e.category && !x.hasCity && x.scope === 'InterCityBus'
+        );
+      } else if (e.scope === 'Both') {
+        candidates = ENDPOINTS.filter((x) => x.category === e.category && x.scope === 'Both');
+      } else {
+        continue;
+      }
+      const input = {
+        city: e.hasCity ? 'Taipei' : undefined,
+        route: e.hasRouteName || e.hasRouteId ? '307' : undefined,
+        stream: e.streaming || undefined,
+      };
+      if (pickEntry(candidates, input).entry?.method === e.method) reachable++;
+    }
+    expect(reachable).toBe(79);
+    expect(reachable).toBe(IMPLEMENTED_METHODS.size);
   });
 });
